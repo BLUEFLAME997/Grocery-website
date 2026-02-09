@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FreshGo - Products</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-gray-800">FreshGo</h1>
+      <nav class="flex space-x-6">
+        <a href="landing.html" class="text-gray-600 hover:text-pink-500">Home</a>
+        <a href="cart.html" class="text-gray-600 hover:text-pink-500">Cart (<span id="cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Category Quick Search -->
+  <div class="bg-white shadow sticky top-14 z-40">
+    <div class="container mx-auto px-4 py-3 flex flex-wrap gap-3 text-sm font-medium">
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="fruits">Vegetables & Fruits</button>
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="dairy">Dairy & Breakfast</button>
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="munchies">Munchies</button>
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="drinks">Cold Drinks & Juices</button>
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="frozen">Instant & Frozen Food</button>
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="tea">Tea, Coffee & Health</button>
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="bakery">Bakery & Biscuits</button>
+      <button class="category-btn bg-gray-100 px-3 py-1 rounded-lg hover:bg-pink-500 hover:text-white" data-target="sweet">Sweet Tooth, Atta, Rice & Dal</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-6 space-y-12">
+
+    <!-- Function to create product cards -->
+    <script>
+      const products = [
+        // Vegetables & Fruits
+        {id: 1, name:"Fresh Apples", price:120, image:"fruits1.jpeg", category:"fruits"},
+        {id: 2, name:"Bananas", price:60, image:"fruits2.jpeg", category:"fruits"},
+        {id: 3, name:"Oranges", price:80, image:"fruits3.jpeg", category:"fruits"},
+        {id: 4, name:"Mangoes", price:150, image:"fruits4.jpeg", category:"fruits"},
+        {id: 5, name:"Grapes", price:90, image:"fruits5.jpeg", category:"fruits"},
+        {id: 6, name:"Tomatoes", price:50, image:"fruits6.jpeg", category:"fruits"},
+        {id: 7, name:"Potatoes", price:40, image:"fruits7.jpeg", category:"fruits"},
+        {id: 8, name:"Onions", price:55, image:"fruits8.jpeg", category:"fruits"},
+
+        // Dairy & Breakfast
+        {id: 9, name:"Fresh Milk", price:50, image:"dairy1.jpeg", category:"dairy"},
+        {id: 10, name:"Curd", price:60, image:"dairy5.jpeg", category:"dairy"},
+        {id: 11, name:"Butter", price:200, image:"dairy2.jpeg", category:"dairy"},
+        {id: 12, name:"Cheese", price:300, image:"dairy4.jpeg", category:"dairy"},
+        {id: 13, name:"Bread", price:40, image:"dairy6.jpeg", category:"dairy"},
+        {id: 14, name:"Eggs", price:70, image:"dairy3.jpeg", category:"dairy"},
+        {id: 15, name:"Paneer", price:250, image:"dairy7.jpeg", category:"dairy"},
+        {id: 16, name:"Oats", price:180, image:"dairy8.jpeg", category:"dairy"},
+
+        // Munchies
+        {id: 17, name:"Potato Chips", price:30, image:"chips1.jpeg", category:"munchies"},
+        {id: 18, name:"Popcorn", price:60, image:"chips2.jpeg", category:"munchies"},
+        {id: 19, name:"Nachos", price:50, image:"chips3.jpeg", category:"munchies"},
+        {id: 20, name:"Kurkure", price:20, image:"chips4.jpeg", category:"munchies"},
+        {id: 21, name:"Bhujiya", price:80, image:"chips5.jpeg", category:"munchies"},
+        {id: 22, name:"Cookies", price:120, image:"chips6.jpeg", category:"munchies"},
+        {id: 23, name:"Salted Peanuts", price:150, image:"chips7.jpeg", category:"munchies"},
+        {id: 24, name:"Namkeen Mix", price:100, image:"chips8.jpeg", category:"munchies"},
+
+        // Cold Drinks & Juices
+        {id: 25, name:"Coca Cola", price:40, image:"drink1.jpeg", category:"drinks"},
+        {id: 26, name:"Pepsi", price:40, image:"drink2.jpeg", category:"drinks"},
+        {id: 27, name:"Sprite", price:40, image:"drink3.jpeg", category:"drinks"},
+        {id: 28, name:"Frooti", price:30, image:"drink4.jpeg", category:"drinks"},
+
+        // Instant & Frozen Food
+        {id: 29, name:"Instant Noodles", price:50, image:"instant1.jpeg", category:"frozen"},
+        {id: 30, name:"Pasta", price:70, image:"instant2.jpeg", category:"frozen"},
+        {id: 31, name:"Frozen Pizza", price:200, image:"instant3.jpeg", category:"frozen"},
+        {id: 32, name:"Frozen Paratha", price:120, image:"instant4.jpeg", category:"frozen"},
+
+        // Tea, Coffee & Health
+        {id: 33, name:"Tea", price:200, image:"health1.jpeg", category:"tea"},
+        {id: 34, name:"Coffee", price:400, image:"health2.jpeg", category:"tea"},
+        {id: 35, name:"Green Tea", price:250, image:"health3.jpeg", category:"tea"},
+        {id: 36, name:"Protein Powder", price:800, image:"health4.jpeg", category:"tea"},
+
+        // Bakery & Biscuits
+        {id: 37, name:"Biscuits", price:50, image:"bis1.jpeg", category:"bakery"},
+        {id: 38, name:"Bread Roll", price:30, image:"bis2.jpeg", category:"bakery"},
+        {id: 39, name:"Pastry", price:60, image:"bis3.jpeg", category:"bakery"},
+        {id: 40, name:"Cake", price:500, image:"bis4.jpeg", category:"bakery"},
+
+        // Sweet Tooth, Atta, Rice & Dal
+        {id: 41, name:"Gulab Jamun", price:150, image:"sweet1.jpeg", category:"sweet"},
+        {id: 42, name:"Laddu", price:200, image:"sweet2.jpeg", category:"sweet"},
+        {id: 43, name:"Jalebi", price:180, image:"sweet3.jpeg", category:"sweet"},
+        {id: 44, name:"Wheat Atta", price:300, image:"sweet4.jpeg", category:"sweet"},
+      ];
+    </script>
+
+    <!-- Generate product sections -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const main = document.querySelector('main');
+
+        const categories = [...new Set(products.map(p => p.category))];
+        categories.forEach(cat => {
+          const section = document.createElement('section');
+          section.id = cat;
+          section.className = 'space-y-4';
+          const title = document.createElement('h2');
+          title.className = 'text-2xl font-bold text-gray-800 mb-4';
+          title.textContent = cat.charAt(0).toUpperCase() + cat.slice(1).replace(/_/g,' ');
+          section.appendChild(title);
+
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-2 sm:grid-cols-4 gap-4';
+
+          products.filter(p => p.category === cat).forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-xl shadow p-3 flex flex-col';
+
+            card.innerHTML = `
+              <img src="${p.image}" class="w-full h-40 object-cover rounded">
+              <h3 class="mt-2 font-semibold">${p.name}</h3>
+              <p class="text-pink-500 font-bold">₹${p.price}</p>
+              <button class="add-to-cart mt-2 w-full bg-pink-500 text-white py-1 rounded"
+                data-id="${p.id}" data-name="${p.name}" data-price="${p.price}" data-image="${p.image}">
+                Add to Cart
+              </button>
+            `;
+            grid.appendChild(card);
+          });
+
+          section.appendChild(grid);
+          main.appendChild(section);
+        });
+
+        // Category buttons scroll
+        document.querySelectorAll(".category-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.getElementById(btn.dataset.target).scrollIntoView({ behavior: "smooth" });
+          });
+        });
+
+        // Cart logic
+        const cartCountSpan = document.getElementById('cart-count');
+
+        function getCart() {
+          return JSON.parse(localStorage.getItem('cart') || '[]');
+        }
+
+        function saveCart(cart) {
+          localStorage.setItem('cart', JSON.stringify(cart));
+          updateCartCount();
+        }
+
+        function updateCartCount() {
+          const cart = getCart();
+          cartCountSpan.textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+
+        document.body.addEventListener('click', e => {
+          if(e.target.classList.contains('add-to-cart')){
+            const btn = e.target;
+            const id = btn.dataset.id;
+            const name = btn.dataset.name;
+            const price = parseFloat(btn.dataset.price);
+            const image = btn.dataset.image;
+
+            let cart = getCart();
+            const existingItem = cart.find(item => item.id === id);
+            if(existingItem){
+              existingItem.quantity += 1;
+            } else {
+              cart.push({id, name, price, image, quantity: 1});
+            }
+            saveCart(cart);
+            alert(`${name} added to cart!`);
+          }
+        });
+
+        updateCartCount();
+      });
+    </script>
+</main>
+</body>
+</html>

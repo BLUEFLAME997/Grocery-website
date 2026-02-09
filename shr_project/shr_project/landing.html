@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FreshGo - Everything delivered in minutes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f5f5;
+        }
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <button class="text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <a href="index.html" class="text-lg font-bold text-gray-800">FreshGo</a>
+            </div>
+            <div class="flex items-center space-x-2">
+                <a href="#" class="text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.633a1.999 1.999 0 01-.796-.708 1.999 1.999 0 010-2.227 1.999 1.999 0 01.796-.708M12 12c-2.485 0-4.5 2.015-4.5 4.5s2.015 4.5 4.5 4.5 4.5-2.015 4.5-4.5-2.015-4.5-4.5-4.5zm0 0a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.5 12a.5.5 0 100-1 3.5 3.5 0 00-7 0 .5.5 0 100 1z"/>
+                    </svg>
+                </a>
+                <a href="product_management.html" class="text-gray-700 font-medium hover:text-pink-500">
+    Manage Cart
+</a>
+
+                <a href="cart.html" class="relative text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.15 1.704.707 1.704H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Section -->
+    <main class="container mx-auto px-4 py-6">
+
+        <!-- Location and Search Bar -->
+        <div class="mb-6">
+            <div class="flex items-center text-sm font-medium text-gray-700 mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                Delivery in 12 minutes
+            </div>
+            <div class="flex items-center bg-white rounded-xl shadow-sm p-3">
+                <input type="text" placeholder="Search for products..." class="flex-grow bg-transparent focus:outline-none placeholder-gray-400 text-gray-800 text-base"/>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Featured Banner -->
+        <div id="banner-container" class="bg-gray-800 rounded-xl shadow-lg p-5 flex items-center mb-6 overflow-hidden">
+            <div class="flex-1">
+                <h2 id="banner-title" class="text-white text-xl md:text-2xl font-semibold mb-2 leading-tight"></h2>
+                <p id="banner-description" class="text-white text-sm md:text-base mb-4 opacity-90"></p>
+                <a href="product.html" class="bg-white text-gray-800 font-bold py-2 px-6 rounded-full shadow-md text-sm transition-transform transform hover:scale-105 inline-block">
+                    Shop now
+                </a>
+            </div>
+            <div class="w-1/3 md:w-1/4 -mr-8 -my-8 hidden sm:block">
+                <img id="banner-image" src="" alt="" class="w-full h-auto rounded-lg"/>
+            </div>
+        </div>
+
+        <!-- Shop by Category Section -->
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Shop by category</h2>
+        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4">
+
+            <!-- All categories (full code) -->
+            <a href="product.html#vegetables" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Vegetables & Fruits</span>
+                </div>
+            </a>
+            <a href="product.html#dairy" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('image.png');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Dairy & Breakfast</span>
+                </div>
+            </a>
+            <a href="product.html#munchies" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('img1.jpeg');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Munchies</span>
+                </div>
+            </a>
+            <a href="product.html#drinks" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('img2.jpeg');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Cold Drinks & Juices</span>
+                </div>
+            </a>
+            <a href="product.html#frozen" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('img3.jpeg');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Instant & Frozen Food</span>
+                </div>
+            </a>
+            <a href="product.html#health" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('https://images.unsplash.com/photo-1511920170033-f8396924c348?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Tea, Coffee & Health</span>
+                </div>
+            </a>
+            <a href="product.html#bakery" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('img4.jpeg');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Bakery & Biscuits</span>
+                </div>
+            </a>
+            <a href="product.html#sweet" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('img6.jpeg');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Sweet Tooth</span>
+                </div>
+            </a>
+            <a href="product.html#staples" class="flex flex-col items-center justify-end text-center rounded-xl shadow-sm transition-transform transform hover:scale-105 bg-cover bg-center h-32 sm:h-40 text-white"
+                style="background-image: url('img7.jpeg');">
+                <div class="bg-black bg-opacity-40 w-full py-2 rounded-b-xl">
+                    <span class="text-xs sm:text-sm font-bold">Atta, Rice & Dal</span>
+                </div>
+            </a>
+        </div>
+
+        <!-- Hot Deals Section -->
+        <div class="mt-8">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800">Hot deals</h2>
+                <a href="#" class="text-sm font-medium text-pink-500">see all</a>
+            </div>
+            <div class="flex space-x-4 overflow-x-auto scroll-container pb-4" id="hot-deals-container">
+
+                <!-- Hot Deal Cards -->
+                <div class="flex-shrink-0 w-40 md:w-48 bg-white rounded-xl shadow-sm overflow-hidden transition-transform transform hover:scale-105">
+                    <div class="relative w-full h-40 bg-cover bg-center" style="background-image: url('land1.jpeg');">
+                        <div class="absolute inset-0 bg-black opacity-30"></div>
+                        <div class="relative z-10 p-2">
+                            <div class="absolute top-2 left-2 bg-pink-500 text-white text-xs font-semibold px-2 py-1 rounded-full">28% OFF</div>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm font-medium text-gray-800 truncate">Greens Peas - 500g</h3>
+                        <div class="flex items-center my-1">
+                            <span class="text-lg font-bold text-gray-800 mr-2">$150</span>
+                            <span class="text-xs line-through text-gray-400">$200</span>
+                        </div>
+                        <button class="w-full bg-pink-500 text-white text-sm font-semibold py-2 rounded-xl transition-colors hover:bg-pink-600">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 w-40 md:w-48 bg-white rounded-xl shadow-sm overflow-hidden transition-transform transform hover:scale-105">
+                    <div class="relative w-full h-40 bg-cover bg-center" style="background-image: url('land2.jpeg');">
+                        <div class="absolute inset-0 bg-black opacity-30"></div>
+                        <div class="relative z-10 p-2">
+                            <div class="absolute top-2 left-2 bg-pink-500 text-white text-xs font-semibold px-2 py-1 rounded-full">35% OFF</div>
+                        </div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm font-medium text-gray-800 truncate">Assorted Biscuits - 300g</h3>
+                        <div class="flex items-center my-1">
+                            <span class="text-lg font-bold text-gray-800 mr-2">$99</span>
+                            <span class="text-xs line-through text-gray-400">$150</span>
+                        </div>
+                        <button class="w-full bg-pink-500 text-white text-sm font-semibold py-2 rounded-xl transition-colors hover:bg-pink-600">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Add all other Hot Deals similarly (land3.jpeg, land4.jpeg, etc.) -->
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // Banner rotation
+        const bannerTitle = document.getElementById('banner-title');
+        const bannerDescription = document.getElementById('banner-description');
+        const bannerImage = document.getElementById('banner-image');
+        const banners = [
+            { title: "Fresh Produce?", description: "Order easily with the FreshGo app and get it delivered instantly.", image: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format&fit=crop&w=600&q=80" },
+            { title: "Bookworms unite!", description: "Find your next favorite story in our digital bookstore.", image: "https://images.unsplash.com/photo-1528209392022-885f482cf063?auto=format&fit=crop&w=600&q=80" },
+            { title: "New Arrivals!", description: "Get the latest fashion delivered to your doorstep.", image: "https://images.unsplash.com/photo-1521335629791-ce4aec67dd47?auto=format&fit=crop&w=600&q=80" },
+            { title: "Gadgets Galore!", description: "The best electronics are just a tap away.", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80" }
+        ];
+        let currentIndex = 0;
+        function updateBanner() {
+            const banner = banners[currentIndex];
+            bannerTitle.textContent = banner.title;
+            bannerDescription.textContent = banner.description;
+            bannerImage.src = banner.image;
+            currentIndex = (currentIndex + 1) % banners.length;
+        }
+        updateBanner();
+        setInterval(updateBanner, 5000);
+
+        // HOT DEALS - Add to Cart
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        function updateCartCount() {
+            document.getElementById('cart-count').textContent = cart.reduce((sum,item)=>sum+item.quantity,0);
+        }
+        updateCartCount();
+
+        document.querySelectorAll('#hot-deals-container button').forEach((btn, i)=>{
+            btn.addEventListener('click', ()=>{
+                const card = btn.closest('.flex-shrink-0');
+                const name = card.querySelector('h3').textContent;
+                const price = parseFloat(card.querySelector('span.text-lg').textContent.replace('$',''));
+                const image = card.querySelector('div[style*="background-image"]').style.backgroundImage.slice(5,-2);
+                const existing = cart.find(item=>item.name===name);
+                if(existing) existing.quantity+=1;
+                else cart.push({name, price, image, quantity:1});
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                alert(`${name} added to cart!`);
+            });
+        });
+    </script>
+</body>
+</html>
